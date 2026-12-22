@@ -5,9 +5,9 @@ Update it when the project's real state changes.
 
 ## Snapshot
 
-- Last updated: 2026-10-04
+- Last updated: 2026-12-23
 - Overall posture: `active`
-- Current focus: v0.1.2 is out (public repo, DMG, Sparkle feed,
+- Current focus: v0.1.4 is out (public repo, DMG, Sparkle feed,
   napcorner.lost.plus, 29 UI languages); next is feedback from real use
 - Highest-priority blocker: none
 - Next operator decision needed: none
@@ -15,7 +15,7 @@ Update it when the project's real state changes.
 
 ## Current State Summary
 
-v0.1.2 is published with a universal DMG and the Sparkle update feed.
+v0.1.4 is published with a universal DMG and the Sparkle update feed.
 The mouse ignore duration slider offers Off, 0–5 seconds, and Infinite at
 its rightmost step. Infinite guards last until a key press or click and
 pause polling while the displays are asleep.
