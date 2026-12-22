@@ -115,6 +115,9 @@ final class IndicatorView: NSView {
         stage = 0
         layoutPieces(snap: true)
         shown.target = 1
+        // macOS can leave a link silent for good once its display has slept,
+        // as every nap makes it do, so never arm on an old one.
+        stopLink()
         startLink()
     }
 
@@ -251,9 +254,14 @@ final class IndicatorView: NSView {
         self.link = link
     }
 
+    private func stopLink() {
+        link?.invalidate()
+        link = nil
+    }
+
     override func viewDidMoveToWindow() {
         super.viewDidMoveToWindow()
-        if window == nil { link?.invalidate(); link = nil } else if armed { startLink() }
+        if window == nil { stopLink() } else if armed { startLink() }
     }
 
     @objc private func step(_ link: CADisplayLink) {
@@ -275,8 +283,7 @@ final class IndicatorView: NSView {
         }
         needsDisplay = true
         if !armed && !committed && shown.isSettled && shown.value < 0.01 {
-            link.invalidate()
-            self.link = nil
+            stopLink()
             onHidden()
         }
     }
